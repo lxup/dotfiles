@@ -17,6 +17,9 @@
 
   outputs = { nixpkgs, nixpkgs-claude-code, home-manager, nix-darwin, nix-homebrew, ... }:
     let
+      # The macOS / Linux account name. The only place to change it.
+      username = "loup";
+
       pkgsMacSilicon = nixpkgs.legacyPackages."aarch64-darwin";
       pkgsMacIntel   = nixpkgs.legacyPackages."x86_64-darwin";
       pkgsLinux      = nixpkgs.legacyPackages."x86_64-linux";
@@ -29,15 +32,15 @@
       #   sudo darwin-rebuild switch --flake ~/dotfiles#mac
       darwinConfigurations = {
         "mac" = nix-darwin.lib.darwinSystem {
-          specialArgs = { username = "loup"; };
+          specialArgs = { inherit username; };
           modules = [
             nix-homebrew.darwinModules.nix-homebrew
             ./darwin
             home-manager.darwinModules.home-manager
             {
               home-manager = {
-                extraSpecialArgs = { username = "loup"; homeDirectory = "/Users/loup"; claudeCodePkg = claudeCodeMacSilicon; };
-                users.loup = import ./home.nix;
+                extraSpecialArgs = { inherit username; homeDirectory = "/Users/${username}"; claudeCodePkg = claudeCodeMacSilicon; };
+                users.${username} = import ./home.nix;
                 # Existing files that home-manager wants to manage are renamed, not a hard failure.
                 backupFileExtension = "before-hm";
               };
@@ -47,16 +50,16 @@
       };
 
       # Standalone home-manager, for machines without nix-darwin:
-      #   home-manager switch --flake ~/dotfiles#loup@linux
+      #   home-manager switch --flake ~/dotfiles#loup@linux  (attribute names are fixed strings)
       homeConfigurations = {
         "loup@mac-intel" = home-manager.lib.homeManagerConfiguration {
           pkgs = pkgsMacIntel;
-          extraSpecialArgs = { username = "loup"; homeDirectory = "/Users/loup"; claudeCodePkg = claudeCodeMacIntel; };
+          extraSpecialArgs = { inherit username; homeDirectory = "/Users/${username}"; claudeCodePkg = claudeCodeMacIntel; };
           modules = [ ./home.nix ];
         };
         "loup@linux" = home-manager.lib.homeManagerConfiguration {
           pkgs = pkgsLinux;
-          extraSpecialArgs = { username = "loup"; homeDirectory = "/home/loup"; claudeCodePkg = claudeCodeLinux; };
+          extraSpecialArgs = { inherit username; homeDirectory = "/home/${username}"; claudeCodePkg = claudeCodeLinux; };
           modules = [ ./home.nix ];
         };
       };
