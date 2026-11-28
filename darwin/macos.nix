@@ -1,0 +1,135 @@
+# macOS preferences (System Settings), captured from the current Mac.
+# Most changes apply on the next `darwin-rebuild switch`; some (input sources,
+# trackpad gestures) only after logging out and back in.
+{ ... }:
+
+{
+  system.defaults = {
+    NSGlobalDomain = {
+      # Keyboard: fast key repeat.
+      InitialKeyRepeat = 15;
+      KeyRepeat = 2;
+
+      # Typing: no auto-capitalization, no "." on double space.
+      NSAutomaticCapitalizationEnabled = false;
+      NSAutomaticPeriodSubstitutionEnabled = false;
+
+      # Trackpad / scrolling.
+      "com.apple.swipescrolldirection" = true; # natural scrolling
+      "com.apple.trackpad.forceClick" = false;
+
+      # Appearance: dark/light follows time of day.
+      AppleInterfaceStyleSwitchesAutomatically = true;
+
+      # Sidebar icon size: medium.
+      NSTableViewDefaultSizeMode = 2;
+    };
+
+    # Applied to both the built-in and Bluetooth (Magic) trackpads.
+    trackpad = {
+      Clicking = true; # tap to click
+      TrackpadRightClick = true; # two-finger secondary click
+      TrackpadThreeFingerDrag = true;
+      Dragging = false;
+      DragLock = false;
+      FirstClickThreshold = 1; # click pressure: medium
+      SecondClickThreshold = 1;
+      TrackpadThreeFingerTapGesture = 0; # no look-up on three-finger tap
+    };
+
+    hitoolbox.AppleFnUsageType = "Show Emoji & Symbols";
+
+    dock = {
+      autohide = true;
+      orientation = "bottom";
+      magnification = false;
+      largesize = 16;
+      tilesize = 39;
+      showAppExposeGestureEnabled = false;
+      wvous-br-corner = 14; # hot corner bottom-right: Quick Note
+    };
+
+    menuExtraClock = {
+      ShowDayOfWeek = true;
+      ShowAMPM = true;
+      ShowDate = 0; # when space allows
+    };
+
+    controlcenter.Sound = true; # always show volume in the menu bar
+
+    finder = {
+      FXPreferredViewStyle = "Nlsv"; # list view
+      ShowPathbar = true;
+      ShowStatusBar = true;
+      FXDefaultSearchScope = "SCcf"; # search the current folder
+      NewWindowTarget = "Recents";
+      ShowExternalHardDrivesOnDesktop = true;
+      ShowHardDrivesOnDesktop = false;
+      ShowRemovableMediaOnDesktop = true;
+    };
+
+    # Stage Manager and window tiling off.
+    WindowManager = {
+      GloballyEnabled = false;
+      EnableTilingByEdgeDrag = false;
+      EnableTiledWindowMargins = false;
+      HideDesktop = true;
+      AppWindowGroupingBehavior = true;
+      StandardHideWidgets = false;
+      StageManagerHideWidgets = false;
+    };
+
+    screencapture.target = "file";
+
+    # Preferences without a dedicated nix-darwin option.
+    CustomUserPreferences = {
+      # Trackpad gestures (three-finger drag takes over three-finger swipes,
+      # so Mission Control / Spaces / App Exposé use four fingers).
+      "com.apple.AppleMultitouchTrackpad" = {
+        TrackpadThreeFingerHorizSwipeGesture = 0;
+        TrackpadThreeFingerVertSwipeGesture = 0;
+        TrackpadFourFingerHorizSwipeGesture = 2;
+        TrackpadFourFingerVertSwipeGesture = 2;
+        TrackpadFourFingerPinchGesture = 2;
+        TrackpadFiveFingerPinchGesture = 2;
+        TrackpadTwoFingerFromRightEdgeSwipeGesture = 3; # Notification Center
+      };
+      "com.apple.driver.AppleBluetoothMultitouch.trackpad" = {
+        TrackpadThreeFingerHorizSwipeGesture = 0;
+        TrackpadThreeFingerVertSwipeGesture = 0;
+        TrackpadFourFingerHorizSwipeGesture = 2;
+        TrackpadFourFingerVertSwipeGesture = 2;
+        TrackpadFourFingerPinchGesture = 2;
+        TrackpadFiveFingerPinchGesture = 2;
+        TrackpadTwoFingerFromRightEdgeSwipeGesture = 3;
+      };
+
+      # Keyboard layouts: ABC (US) + French.
+      "com.apple.HIToolbox".AppleEnabledInputSources = [
+        {
+          InputSourceKind = "Keyboard Layout";
+          "KeyboardLayout ID" = 252;
+          "KeyboardLayout Name" = "ABC";
+        }
+        {
+          InputSourceKind = "Keyboard Layout";
+          "KeyboardLayout ID" = 1;
+          "KeyboardLayout Name" = "French";
+        }
+        {
+          "Bundle ID" = "com.apple.CharacterPaletteIM";
+          InputSourceKind = "Non Keyboard Input Method";
+        }
+        {
+          "Bundle ID" = "com.apple.PressAndHold";
+          InputSourceKind = "Non Keyboard Input Method";
+        }
+      ];
+
+      NSGlobalDomain."com.apple.mouse.scaling" = 1.0; # mouse tracking speed
+
+      # Show mouse clicks in screen recordings.
+      "com.apple.screencapture".showsClicks = true;
+    };
+  };
+}

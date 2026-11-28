@@ -8,9 +8,13 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { nixpkgs, nixpkgs-claude-code, home-manager, ... }:
+  outputs = { nixpkgs, nixpkgs-claude-code, home-manager, nix-darwin, ... }:
     let
       pkgsMacSilicon = nixpkgs.legacyPackages."aarch64-darwin";
       pkgsMacIntel   = nixpkgs.legacyPackages."x86_64-darwin";
@@ -20,6 +24,13 @@
       claudeCodeMacIntel   = (mkUnfreePkgs "x86_64-darwin").claude-code;
       claudeCodeLinux      = (mkUnfreePkgs "x86_64-linux").claude-code;
     in {
+      darwinConfigurations = {
+        "mac" = nix-darwin.lib.darwinSystem {
+          specialArgs = { username = "loup"; };
+          modules = [ ./darwin ];
+        };
+      };
+
       homeConfigurations = {
         "loup@mac" = home-manager.lib.homeManagerConfiguration {
           pkgs = pkgsMacSilicon;
