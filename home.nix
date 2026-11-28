@@ -3,6 +3,7 @@
   pkgs,
   username,
   homeDirectory,
+  claudeCodePkg,
   ...
 }:
 
@@ -24,7 +25,7 @@
       nodejs
       pnpm
       bun
-      claude-code
+      claudeCodePkg
       age
       sops
       talhelper
