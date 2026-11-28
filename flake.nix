@@ -12,9 +12,10 @@
       url = "github:nix-darwin/nix-darwin/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-homebrew.url = "github:zhaofengli/nix-homebrew";
   };
 
-  outputs = { nixpkgs, nixpkgs-claude-code, home-manager, nix-darwin, ... }:
+  outputs = { nixpkgs, nixpkgs-claude-code, home-manager, nix-darwin, nix-homebrew, ... }:
     let
       pkgsMacSilicon = nixpkgs.legacyPackages."aarch64-darwin";
       pkgsMacIntel   = nixpkgs.legacyPackages."x86_64-darwin";
@@ -27,7 +28,10 @@
       darwinConfigurations = {
         "mac" = nix-darwin.lib.darwinSystem {
           specialArgs = { username = "loup"; };
-          modules = [ ./darwin ];
+          modules = [
+            nix-homebrew.darwinModules.nix-homebrew
+            ./darwin
+          ];
         };
       };
 
