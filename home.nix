@@ -26,18 +26,44 @@
       pnpm
       bun
       claudeCodePkg
+      deno
+
+      # Shell utilities
+      ripgrep # fast grep (nvim Telescope live grep)
+      fd # fast find (nvim Telescope)
+      lazygit # git TUI (nvim lazygit plugin)
+      fzf # fuzzy finder
+      tree
+
+      # GitHub
+      gh
+
+      # Secrets (SOPS + age, used by homelab/platform)
       age
       sops
-      talhelper
+
+      # Kubernetes / Talos (homelab + platform repos)
+      kubectl
+      kubernetes-helm
+      kustomize
       talosctl
+      talhelper
+      cilium-cli
+      argocd
+
+      # Misc
+      ffmpeg
+      wakeonlan
     ]
     ++ (
       if pkgs.stdenv.hostPlatform.isDarwin then
         [
           ghostty-bin
+          # React Native / Expo (iOS: Xcode from the App Store; Android: Android Studio cask)
           fastlane
           cocoapods
           ruby
+          watchman # file watcher used by Metro for fast reloads
         ]
       else
         [
@@ -61,6 +87,13 @@
   };
 
   programs.home-manager.enable = true;
+
+  # JDK 17 for Android builds (Gradle), the version React Native recommends (Azul Zulu).
+  # Sets JAVA_HOME. On Linux, .zshrc points JAVA_HOME at the system JDK instead.
+  programs.java = pkgs.lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+    enable = true;
+    package = pkgs.zulu17;
+  };
 
   programs.zsh = {
     enable = true;

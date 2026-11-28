@@ -34,6 +34,7 @@
       # Dev
       "herdr-app" # Herdr desktop app (same .dmg as releases.herdr.dev)
       "orbstack" # Docker engine + docker/compose/buildx CLIs (replaces Docker Desktop)
+      "android-studio" # Android SDK + emulator (SDK lands in ~/Library/Android/sdk)
 
       # Communication
       "whatsapp"

@@ -8,7 +8,7 @@ alias zed="zeditor"
 
 if [[ "$OSTYPE" == "darwin"* ]]; then
   export PNPM_HOME="$HOME/Library/pnpm"
-  export JAVA_HOME="/opt/homebrew/opt/openjdk@17"
+  # JAVA_HOME is set by home-manager (programs.java, Zulu 17)
   export ANDROID_HOME="$HOME/Library/Android/sdk"
 else
   export PNPM_HOME="$HOME/.local/share/pnpm"
