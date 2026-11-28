@@ -25,22 +25,30 @@
       claudeCodeMacIntel   = (mkUnfreePkgs "x86_64-darwin").claude-code;
       claudeCodeLinux      = (mkUnfreePkgs "x86_64-linux").claude-code;
     in {
+      # Apple silicon Mac: system settings, apps AND home-manager in one command:
+      #   sudo darwin-rebuild switch --flake ~/dotfiles#mac
       darwinConfigurations = {
         "mac" = nix-darwin.lib.darwinSystem {
           specialArgs = { username = "loup"; };
           modules = [
             nix-homebrew.darwinModules.nix-homebrew
             ./darwin
+            home-manager.darwinModules.home-manager
+            {
+              home-manager = {
+                extraSpecialArgs = { username = "loup"; homeDirectory = "/Users/loup"; claudeCodePkg = claudeCodeMacSilicon; };
+                users.loup = import ./home.nix;
+                # Existing files that home-manager wants to manage are renamed, not a hard failure.
+                backupFileExtension = "before-hm";
+              };
+            }
           ];
         };
       };
 
+      # Standalone home-manager, for machines without nix-darwin:
+      #   home-manager switch --flake ~/dotfiles#loup@linux
       homeConfigurations = {
-        "loup@mac" = home-manager.lib.homeManagerConfiguration {
-          pkgs = pkgsMacSilicon;
-          extraSpecialArgs = { username = "loup"; homeDirectory = "/Users/loup"; claudeCodePkg = claudeCodeMacSilicon; };
-          modules = [ ./home.nix ];
-        };
         "loup@mac-intel" = home-manager.lib.homeManagerConfiguration {
           pkgs = pkgsMacIntel;
           extraSpecialArgs = { username = "loup"; homeDirectory = "/Users/loup"; claudeCodePkg = claudeCodeMacIntel; };
