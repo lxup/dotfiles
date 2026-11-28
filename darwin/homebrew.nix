@@ -33,16 +33,25 @@
 
       # Dev
       "herdr-app" # Herdr desktop app (same .dmg as releases.herdr.dev)
+      "orbstack" # Docker engine + docker/compose/buildx CLIs (replaces Docker Desktop)
 
       # Communication
       "whatsapp"
       "discord"
       "element"
+      "telegram"
 
       # Media / streaming
       "obs"
+      "vlc"
       "plezy" # Plex/Jellyfin client (https://plezy.app)
       "mkvtoolnix-app"
+
+      # Music production
+      "splice"
+      "auto-tune-central" # Antares Central (installs Antares plugins)
+      # RME Fireface driver + TotalMix FX: no cask (DriverKit extension that must be
+      # approved by hand). Download from https://rme-audio.de/downloads.html
 
       # Elgato
       "elgato-stream-deck"

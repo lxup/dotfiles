@@ -6,6 +6,7 @@
   imports = [
     ./macos.nix
     ./homebrew.nix
+    ./app-settings.nix
   ];
 
   nixpkgs.hostPlatform = "aarch64-darwin";
