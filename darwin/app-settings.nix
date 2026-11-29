@@ -5,7 +5,8 @@
 { username, ... }:
 
 let
-  asUser = ''launchctl asuser "$(id -u -- ${username})" sudo --user=${username} --'';
+  # --set-home: otherwise HOME stays /var/root and orbctl looks for its config there.
+  asUser = ''launchctl asuser "$(id -u -- ${username})" sudo --user=${username} --set-home --'';
   orbctl = "/Applications/OrbStack.app/Contents/MacOS/bin/orbctl";
 in
 {

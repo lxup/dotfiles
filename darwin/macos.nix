@@ -18,7 +18,7 @@ in
   # terminal" setting; it's the app that opens terminal scripts (.command, .tool)
   # and Unix executables. Folders and .sh files keep their usual apps.
   system.activationScripts.postActivation.text = ''
-    asuser() { launchctl asuser "$(id -u -- ${username})" sudo --user=${username} -- "$@"; }
+    asuser() { launchctl asuser "$(id -u -- ${username})" sudo --user=${username} --set-home -- "$@"; }
 
     if [ -d /Applications/Search.app ]; then
       asuser ${pkgs.defaultbrowser}/bin/defaultbrowser search || true

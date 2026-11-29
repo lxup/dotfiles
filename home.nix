@@ -95,14 +95,6 @@
 
   programs.home-manager.enable = true;
 
-  # macOS: copy Nix GUI apps (Zed, Ghostty) into ~/Applications/Home Manager Apps
-  # instead of symlinking them, so Dock and Finder treat them as real apps
-  # (no alias arrow on the icon) and Spotlight indexes them.
-  targets.darwin = pkgs.lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
-    linkApps.enable = false;
-    copyApps.enable = true;
-  };
-
   # JDK 17 for Android builds (Gradle), the version React Native recommends (Azul Zulu).
   # Sets JAVA_HOME. On Linux, .zshrc points JAVA_HOME at the system JDK instead.
   programs.java = pkgs.lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
