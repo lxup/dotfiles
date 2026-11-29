@@ -2,9 +2,23 @@
 # Keys listed here are rewritten on every rebuild: change them here, not in the app,
 # or the app's change is reverted next time. Capture an app's current settings with
 # `defaults read <domain>`.
-{ ... }:
+{ username, ... }:
 
+let
+  asUser = ''launchctl asuser "$(id -u -- ${username})" sudo --user=${username} --'';
+  orbctl = "/Applications/OrbStack.app/Contents/MacOS/bin/orbctl";
+in
 {
+  # OrbStack (Docker): start at login. Its settings live in OrbStack's own config,
+  # not in macOS defaults, so set them with orbctl, only when they differ.
+  system.activationScripts.postActivation.text = ''
+    if [ -x ${orbctl} ]; then
+      if [ "$(${asUser} ${orbctl} config get app.start_at_login 2>/dev/null)" != "true" ]; then
+        ${asUser} ${orbctl} config set app.start_at_login true || true
+      fi
+    fi
+  '';
+
   system.defaults.CustomUserPreferences = {
     # Vorssaint (menu bar toolkit). featureAvailable.* = which modules are enabled.
     "com.vorssaint.utils" = {
