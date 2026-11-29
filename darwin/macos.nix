@@ -109,6 +109,7 @@ in
 
     finder = {
       FXPreferredViewStyle = "Nlsv"; # list view
+      AppleShowAllFiles = true; # show hidden files (same as ⌘⇧.)
       ShowPathbar = true;
       ShowStatusBar = true;
       FXDefaultSearchScope = "SCcf"; # search the current folder
