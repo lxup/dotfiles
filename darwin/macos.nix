@@ -1,7 +1,7 @@
 # macOS preferences (System Settings), captured from the current Mac.
 # Most changes apply on the next `darwin-rebuild switch`; some (input sources,
 # trackpad gestures) only after logging out and back in.
-{ username, ... }:
+{ pkgs, username, ... }:
 
 let
   # Apps installed by home-manager (nixpkgs) are linked here: a stable path,
@@ -10,6 +10,16 @@ let
 in
 
 {
+  # Default web browser: Search (searchbrowser.app). Runs after Homebrew so the app
+  # exists on a fresh Mac. macOS asks for confirmation the first time; once Search
+  # is the default, defaultbrowser does nothing.
+  system.activationScripts.postActivation.text = ''
+    if [ -d /Applications/Search.app ]; then
+      launchctl asuser "$(id -u -- ${username})" sudo --user=${username} -- \
+        ${pkgs.defaultbrowser}/bin/defaultbrowser search || true
+    fi
+  '';
+
   system.defaults = {
     NSGlobalDomain = {
       # Keyboard: fast key repeat.
