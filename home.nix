@@ -64,6 +64,7 @@
           cocoapods
           ruby
           watchman # file watcher used by Metro for fast reloads
+          eas-cli # Expo Application Services (eas build, eas submit, eas login)
         ]
       else
         [

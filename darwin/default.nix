@@ -29,6 +29,16 @@
     fi
   '';
 
+  # Xcode's first launch installs system components (CoreSimulator, device support)
+  # that simctl and `expo run:ios` need. Xcode is installed during the Homebrew step,
+  # so do it afterwards, once.
+  system.activationScripts.postActivation.text = ''
+    if [ -d /Applications/Xcode.app ] && ! /usr/bin/xcodebuild -checkFirstLaunchStatus >/dev/null 2>&1; then
+      echo "running Xcode first launch..." >&2
+      /usr/bin/xcodebuild -runFirstLaunch || true
+    fi
+  '';
+
   # Touch ID for sudo (written to /etc/pam.d/sudo_local, survives macOS updates).
   security.pam.services.sudo_local.touchIdAuth = true;
 
