@@ -82,6 +82,13 @@
       config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/config/zed/themes";
     # ".config/zed/keymap.json".source = ./config/zed/keymap.json;
 
+    # Herdr app: only the user-owned files. The rest of ~/.config/herdr-app is
+    # app state or shipped files that Herdr rewrites on every start.
+    ".config/herdr-app/settings.json".source =
+      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/config/herdr-app/settings.json";
+    ".config/herdr-app/keys.json".source =
+      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/config/herdr-app/keys.json";
+
     ".config/ghostty".source =
       config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/config/ghostty";
   };

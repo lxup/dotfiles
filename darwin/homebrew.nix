@@ -27,6 +27,7 @@
       # Utilities
       "vorssaint" # menu bar: keep-awake, system monitor, volume mixer
       "keycastr" # show keystrokes on screen
+      "syncthing-app" # Syncthing menu bar app (file sync between devices)
 
       # Browser
       "search-browser" # https://searchbrowser.app

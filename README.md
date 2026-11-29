@@ -4,7 +4,7 @@ Declarative setup for macOS (Apple silicon) and Linux, built on Nix:
 
 - **[nix-darwin](https://github.com/nix-darwin/nix-darwin)**: macOS system settings (keyboard, trackpad, Dock, Finder…), Touch ID for `sudo`
 - **[nix-homebrew](https://github.com/zhaofengli/nix-homebrew)**: GUI apps from Homebrew casks and the Mac App Store
-- **[home-manager](https://github.com/nix-community/home-manager)**: CLI tools and dotfiles (zsh, starship, Zed, Ghostty, Neovim)
+- **[home-manager](https://github.com/nix-community/home-manager)**: CLI tools and dotfiles (zsh, starship, Zed, Ghostty, Neovim, Herdr)
 
 On macOS, a single command applies everything. On Linux, home-manager runs on its own.
 
@@ -54,6 +54,27 @@ Some things can't be automated:
 | **Apps without a cask** | Listed as comments in [`darwin/homebrew.nix`](darwin/homebrew.nix), with download links. Drivers that ship a system extension must be approved in *System Settings → Privacy & Security*. |
 | **Account-based apps** | Sign in. Their settings sync from their own cloud. |
 
+## Restore from a backup
+
+The config installs apps and tools, but not credentials or app state. Copy these paths from a backup (Time Machine: open it from Finder, `⌘⇧.` shows hidden files) **before launching the related app**. Restore only what exists in your backup.
+
+| Path | What it holds |
+|---|---|
+| `~/.ssh/` | SSH keys and config. Then run `chmod 700 ~/.ssh && chmod 600 ~/.ssh/id_*` |
+| `~/.config/sops/age/` | age private keys used by SOPS. Then run `chmod 600 ~/.config/sops/age/*` |
+| `~/.kube/` | kubeconfig and kubectl cache |
+| `~/.talos/` | talosctl config |
+| `~/.aws/` | AWS credentials and profiles |
+| `~/.docker/config.json` | Container registry logins |
+| `~/.npmrc` | npm registry tokens |
+| `~/.gitconfig`, `~/.config/git/` | Git identity and settings (not managed by this repo) |
+| `~/.config/gh/` | GitHub CLI settings (the token may live in the Keychain: run `gh auth login` if needed) |
+| `~/.claude/`, `~/.claude.json` | Claude Code settings, memory and sessions |
+| `~/Library/Application Support/Syncthing/` | Syncthing device identity, folders and peers. **Restore before the first launch** to keep the same device ID |
+| Your code folders | Including untracked files such as `.env` and per-project kubeconfigs |
+
+Don't restore files that this repo manages: `~/.zshrc`, `~/.config/{nvim,zed,ghostty}`, `~/.config/starship.toml`, `~/.config/herdr-app/{settings,keys}.json`. Home-manager links them from `~/dotfiles`.
+
 ## Day to day
 
 ```sh
@@ -85,7 +106,7 @@ darwin/
   app-settings.nix      Per-app preferences (macOS defaults domains)
 home.nix                home-manager: packages, zsh, Java, dotfile links
 home/.zshrc             Extra zsh config
-config/                 App configs linked into ~/.config (nvim, zed, ghostty, starship)
+config/                 App configs linked into ~/.config (nvim, zed, ghostty, starship, herdr-app)
 ```
 
 ### Where to add things
