@@ -13,10 +13,21 @@ in
   # Default web browser: Search (searchbrowser.app). Runs after Homebrew so the app
   # exists on a fresh Mac. macOS asks for confirmation the first time; once Search
   # is the default, defaultbrowser does nothing.
+  #
+  # Default terminal: Ghostty instead of Terminal.app. macOS has no "default
+  # terminal" setting; it's the app that opens terminal scripts (.command, .tool)
+  # and Unix executables. Folders and .sh files keep their usual apps.
   system.activationScripts.postActivation.text = ''
+    asuser() { launchctl asuser "$(id -u -- ${username})" sudo --user=${username} -- "$@"; }
+
     if [ -d /Applications/Search.app ]; then
-      launchctl asuser "$(id -u -- ${username})" sudo --user=${username} -- \
-        ${pkgs.defaultbrowser}/bin/defaultbrowser search || true
+      asuser ${pkgs.defaultbrowser}/bin/defaultbrowser search || true
+    fi
+
+    if [ -d "${hmApps}/Ghostty.app" ]; then
+      for type in com.apple.terminal.shell-script public.unix-executable .command .tool; do
+        asuser ${pkgs.duti}/bin/duti -s com.mitchellh.ghostty "$type" all || true
+      done
     fi
   '';
 
