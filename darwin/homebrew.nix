@@ -46,6 +46,7 @@
       # Media / streaming
       "obs"
       "vlc"
+      "motrix" # download manager (HTTP, BitTorrent, magnet). Debrid: "AllDebrid Resolver" in its Extensions tab
       "plezy" # Plex/Jellyfin client (https://plezy.app)
       "mkvtoolnix-app"
 
