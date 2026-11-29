@@ -1,7 +1,13 @@
 # macOS preferences (System Settings), captured from the current Mac.
 # Most changes apply on the next `darwin-rebuild switch`; some (input sources,
 # trackpad gestures) only after logging out and back in.
-{ ... }:
+{ username, ... }:
+
+let
+  # Apps installed by home-manager (nixpkgs) are linked here: a stable path,
+  # unlike /nix/store, which changes on every update.
+  hmApps = "/Users/${username}/Applications/Home Manager Apps";
+in
 
 {
   system.defaults = {
@@ -47,6 +53,27 @@
       tilesize = 39;
       showAppExposeGestureEnabled = false;
       wvous-br-corner = 14; # hot corner bottom-right: Quick Note
+
+      # Dock content, in order. Every app must be installed by this config (or
+      # ship with macOS), otherwise the Dock shows a "?" icon.
+      persistent-apps = [
+        "/System/Applications/Apps.app"
+        "/Applications/Search.app"
+        "${hmApps}/Zed.app"
+        "${hmApps}/Ghostty.app"
+        "/Applications/Herdr.app"
+        "/Applications/WhatsApp.app"
+        "/System/Applications/Messages.app"
+        "/Applications/Element.app"
+        "/Applications/OBS.app"
+        "/System/Applications/Music.app"
+        "/System/Applications/Podcasts.app"
+        "/Applications/Discord.app"
+        "/Applications/Plezy.app"
+        "/System/Applications/Notes.app"
+        "/Applications/Totalmix.app" # installed by hand with the RME driver
+        "/System/Applications/System Settings.app"
+      ];
     };
 
     menuExtraClock = {
