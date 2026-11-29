@@ -87,5 +87,67 @@
       switcherPreviewSize = "normal";
       windowEdgeSnapEnabled = true;
     };
+
+    # Search browser (searchbrowser.app). Its iCloud sync restores spaces, pins and
+    # bookmarks, but not these display preferences (including `spaces` itself).
+    "com.officecommun.search" = {
+      WebAutomaticSpellingCorrectionEnabled = true;
+      "address.shown" = true;
+      autoscroll = false;
+      "bookmarks.bar" = true;
+      "bookmarks.iconsOnly" = false;
+      "bookmarks.side" = true;
+      "downloads.button" = true;
+      "downloads.screenshots" = false;
+      "float.away" = false;
+      "float.leave" = false;
+      "float.style" = "search";
+      glyph = "icons";
+      "home.theme" = "off";
+      "home.tiles" = false;
+      "inspector.chrome" = false;
+      "layout.cards" = true;
+      "layout.cardsFullScreen" = false;
+      "links.little" = true;
+      look = "system";
+      "mail.webmail" = "none";
+      "media.click" = false;
+      "motion.downloads" = true;
+      "motion.instant" = false;
+      "pages.dusk" = false;
+      "passwords.fill.prove" = true;
+      "pins.commandNewTab" = true;
+      "pins.list" = false;
+      "scrollbars.fade" = true;
+      sidebar = true;
+      "sidebar.doorsUp" = false;
+      "sidebar.foldButton" = true;
+      "sidebar.foldIcons" = true;
+      "sidebar.hides" = false;
+      "sidebar.icons" = false;
+      "sidebar.narrowIcons" = false;
+      "sidebar.narrowed" = false;
+      "sidebar.player" = true;
+      "sidebar.position" = "left";
+      "sidebar.roomy" = false;
+      "sidebar.settled" = true;
+      "sidebar.slides" = false;
+      spaces = true;
+      "spaces.commandNumbers" = true;
+      "spaces.orderKept" = true;
+      "start.fresh" = false;
+      "tabs.address" = false;
+      "tabs.give" = true;
+      "tabs.highContrast" = true;
+      "tabs.lazy" = false;
+      "tabs.liquid" = false;
+      "tabs.pinCounts" = true;
+      "tabs.reading" = false;
+      "tabs.shortcuts" = false;
+      "tabs.sleep.dim" = false;
+      welcomed = true;
+      "window.glass" = false;
+      "window.glass.style" = "frosted";
+    };
   };
 }

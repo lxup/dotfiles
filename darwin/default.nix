@@ -21,6 +21,14 @@
     "flakes"
   ];
 
+  # Homebrew refuses to run once Xcode is installed but its license isn't accepted.
+  # Xcode comes from the App Store (homebrew.masApps), so accept it before Homebrew runs.
+  system.activationScripts.preActivation.text = ''
+    if [ -d /Applications/Xcode.app ]; then
+      /usr/bin/xcodebuild -license accept >/dev/null 2>&1 || true
+    fi
+  '';
+
   # Touch ID for sudo (written to /etc/pam.d/sudo_local, survives macOS updates).
   security.pam.services.sudo_local.touchIdAuth = true;
 

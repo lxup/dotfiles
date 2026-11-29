@@ -47,6 +47,8 @@ in
 
     dock = {
       autohide = true;
+      autohide-delay = 0.0; # show the Dock instantly
+      show-recents = true;
       orientation = "bottom";
       magnification = false;
       largesize = 16;

@@ -49,6 +49,8 @@ Some things can't be automated:
 
 | What | Why / how |
 |---|---|
+| **Menu bar apps** (Vorssaint, Syncthing…) | Homebrew installs apps but never launches them. Open each one once: it then adds itself to login items. Their declared preferences are already in place. |
+| **Privacy permissions** | Accessibility, Screen Recording, Input Monitoring, Camera… are protected by macOS (TCC/SIP): they can't be declared or restored from a backup. Grant them in *System Settings → Privacy & Security* when an app asks (or when a feature doesn't work), then relaunch the app. |
 | **OrbStack** | Open it once. It asks for your password to install the `docker` CLI. |
 | **Android Studio** | First launch installs the Android SDK (`~/Library/Android/sdk`). Create an emulator in *Device Manager*. |
 | **Apps without a cask** | Listed as comments in [`darwin/homebrew.nix`](darwin/homebrew.nix), with download links. Drivers that ship a system extension must be approved in *System Settings → Privacy & Security*. |
