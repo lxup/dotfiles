@@ -29,6 +29,11 @@ in
         asuser ${pkgs.duti}/bin/duti -s com.mitchellh.ghostty "$type" all || true
       done
     fi
+
+    # Sleep on AC power (-c): display off after 60 min, the Mac itself never sleeps.
+    # Battery settings are left to macOS. nix-darwin's power.sleep.* can't tell
+    # the two apart (it sets both), hence pmset.
+    /usr/bin/pmset -c displaysleep 60 sleep 0
   '';
 
   system.defaults = {
