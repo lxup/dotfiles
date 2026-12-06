@@ -28,6 +28,7 @@
       "vorssaint" # menu bar: keep-awake, system monitor, volume mixer
       "keycastr" # show keystrokes on screen
       "syncthing-app" # Syncthing menu bar app (file sync between devices)
+      "handy" # speech to text, runs locally (https://handy.computer)
 
       # Browser
       "search-browser" # https://searchbrowser.app
@@ -55,6 +56,7 @@
       "auto-tune-central" # Antares Central (installs Antares plugins)
       "soundtoys" # Soundtoys 5 bundle (all plugins, all formats); licensed through iLok
       "ilok-license-manager" # iLok license activation (Soundtoys and other iLok plugins)
+      "ua-connect" # Universal Audio installer and license manager (UADx plugins)
       # RME Fireface driver + TotalMix FX: no cask (DriverKit extension that must be
       # approved by hand). Download from https://rme-audio.de/downloads.html
 
