@@ -51,6 +51,10 @@
       cilium-cli
       argocd
 
+      # Cloudflare / object storage
+      wrangler # Cloudflare CLI (Workers, R2 buckets: CORS, lifecycle, domains, ...)
+      rclone # sync files with R2 and other S3-compatible storage
+
       # Misc
       ffmpeg
       wakeonlan
