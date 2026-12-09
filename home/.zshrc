@@ -4,6 +4,7 @@ fi
 
 export PATH="$HOME/.nix-profile/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$PATH" # binaries from `cargo install`
 alias zed="zeditor"
 
 if [[ "$OSTYPE" == "darwin"* ]]; then
