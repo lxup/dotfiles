@@ -56,6 +56,7 @@
       rustc
       rustfmt
       clippy
+      pkg-config # lets -sys crates (openssl-sys, ...) find C libraries
 
       # Cloudflare / object storage
       wrangler # Cloudflare CLI (Workers, R2 buckets: CORS, lifecycle, domains, ...)
@@ -105,6 +106,10 @@
   };
 
   programs.home-manager.enable = true;
+
+  # Headers and .pc files of C libraries for Rust -sys crates (openssl-sys).
+  # Nix keeps them in a separate "dev" output that home.packages doesn't install.
+  home.sessionVariables.PKG_CONFIG_PATH = "${pkgs.openssl.dev}/lib/pkgconfig";
 
   # JDK 17 for Android builds (Gradle), the version React Native recommends (Azul Zulu).
   # Sets JAVA_HOME. On Linux, .zshrc points JAVA_HOME at the system JDK instead.
