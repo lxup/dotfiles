@@ -7,6 +7,21 @@
   ...
 }:
 
+let
+  # MCP server that lets coding agents drive Search (the browser) through a local
+  # socket. Pinned to a commit of the browser's repo; bump rev and hash when Search
+  # changes its agent protocol. Search asks Allow / Don't Allow on first use.
+  searchMcp = pkgs.runCommand "search-mcp" { nativeBuildInputs = [ pkgs.python3 ]; } ''
+    install -Dm755 ${
+      pkgs.fetchurl {
+        url = "https://raw.githubusercontent.com/driceroland/Search/9436dbc68a702cc424c771aea8ee73ae1ec5a05d/search-mcp";
+        hash = "sha256-D3pafPkMuP/WrunlV6psPbkI6/8wSgIjHGF7r19JeIY=";
+      }
+    } $out/bin/search-mcp
+    patchShebangs $out/bin
+  '';
+  searchMcpPath = "${homeDirectory}/.nix-profile/bin/search-mcp"; # stable across updates
+in
 {
   nixpkgs.config.allowUnfree = true;
   home.username = username;
@@ -76,6 +91,7 @@
           ruby
           watchman # file watcher used by Metro for fast reloads
           eas-cli # Expo Application Services (eas build, eas submit, eas login)
+          searchMcp # Claude Code <-> Search browser (see let block)
         ]
       else
         [
@@ -106,6 +122,16 @@
   };
 
   programs.home-manager.enable = true;
+
+  # Register the Search MCP server with Claude Code (user scope, ~/.claude.json),
+  # once: that file also holds Claude Code's own state, so it can't be a managed file.
+  home.activation.claudeSearchMcp = pkgs.lib.mkIf pkgs.stdenv.hostPlatform.isDarwin (
+    config.lib.dag.entryAfter [ "writeBoundary" ] ''
+      if ! ${claudeCodePkg}/bin/claude mcp get search >/dev/null 2>&1; then
+        run ${claudeCodePkg}/bin/claude mcp add --scope user search -- ${searchMcpPath} || true
+      fi
+    ''
+  );
 
   # Headers and .pc files of C libraries for Rust -sys crates (openssl-sys).
   # Nix keeps them in a separate "dev" output that home.packages doesn't install.

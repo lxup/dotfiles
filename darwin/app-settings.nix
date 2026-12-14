@@ -106,6 +106,9 @@ in
     # Search browser (searchbrowser.app). Its iCloud sync restores spaces, pins and
     # bookmarks, but not these display preferences (including `spaces` itself).
     "com.officecommun.search" = {
+      # Not here: `agents` (Settings › About › Developer › "Let coding agents use Search").
+      # Search resets it to off at launch unless it was switched on in Settings
+      # (it leaves a mark in the keychain), so turn it on by hand once.
       WebAutomaticSpellingCorrectionEnabled = true;
       "address.shown" = true;
       autoscroll = false;
