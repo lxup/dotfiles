@@ -99,6 +99,7 @@ in
         "/Applications/Discord.app"
         "/Applications/Plezy.app"
         "/System/Applications/Notes.app"
+        "/Applications/Splice.app"
         "/Applications/Totalmix.app" # installed by hand with the RME driver
         "/System/Applications/System Settings.app"
       ];
